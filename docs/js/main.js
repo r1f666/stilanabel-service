@@ -8,7 +8,7 @@
   // Цели аналитики: клики по телефону, Viber, Telegram, почте.
   // Работает, если подключена Яндекс.Метрика (ym) и/или GA4 (gtag).
   // Номер счётчика Метрики впишите в YM_ID.
-  var YM_ID = 0;
+  var YM_ID = 113988087;
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-goal]');

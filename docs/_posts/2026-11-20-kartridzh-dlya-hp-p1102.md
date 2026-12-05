@@ -12,7 +12,7 @@ breadcrumbs:
   - text: Какой картридж нужен, как проверить и сколько стоит заправка
 ---
 
-# HP LaserJet P1102 и P1102w: какой картридж нужен, как проверить и сколько стоит заправка
+## HP LaserJet P1102 и P1102w: какой картридж нужен, как проверить и сколько стоит заправка
 
 **HP 85A = CE285A = Canon 725** — одно и то же. Ресурс по паспорту около 1 600 страниц при стандартном заполнении 5%. Это не тот картридж, что у HP LaserJet 1018 и 1020: там стоит 12A (Q2612A).
 
@@ -124,7 +124,7 @@ breadcrumbs:
 
 <details>
 <summary><strong>Можно ли заправить картридж HP P1102 самостоятельно?</strong></summary>
-<p>Можно, но легко испачкаться тонером и повредить деталь. Риски и порядок мы описали в статье [как заправить картридж самостоятельно](/blog/kak-zapravit-kartridzh-samostoyatelno/). Для организаций надёжнее вызвать мастера: результат с гарантией.</p>
+<p>Можно, но легко испачкаться тонером и повредить деталь. Риски и порядок мы описали в статье <a href="/blog/kak-zapravit-kartridzh-samostoyatelno/">как заправить картридж самостоятельно</a>. Для организаций надёжнее вызвать мастера: результат с гарантией.</p>
 </details>
 
 <details>
@@ -146,8 +146,10 @@ breadcrumbs:
 
 Назовите модель принтера: мастер перезвонит в течение 15 минут, назовёт цену и приедет в удобное время. Заправка от 22 BYN, ремонт от 35 BYN, диагностика при выезде бесплатна. Отвечаем на сообщения и звонки круглосуточно.
 
-<a class="btn btn--primary" href="tel:+375447833725" data-goal="call_article">Позвонить +375 44 783-37-25</a>
-<a class="btn btn--viber" href="viber://chat?number=%2B375447833725" data-goal="viber_article">Viber</a>
-<a class="btn btn--tg" href="https://t.me/StilanaBel" target="_blank" rel="noopener" data-goal="tg_article">Telegram</a>
+<div class="actions">
+  <a class="btn btn--primary" href="tel:+375447833725" data-goal="call_article">Позвонить +375 44 783-37-25</a>
+  <a class="btn btn--viber" href="viber://chat?number=%2B375447833725" data-goal="viber_article">Viber</a>
+  <a class="btn btn--tg" href="https://t.me/StilanaBel" target="_blank" rel="noopener" data-goal="tg_article">Telegram</a>
+</div>
 
 <p class="note">Почта: <a href="mailto:info@stilanabel.by" data-goal="mail_article">info@stilanabel.by</a>. Расходные материалы: <a href="https://stilanabel.by/catalog/7762.html">для лазерных принтеров</a>.</p>

@@ -82,9 +82,11 @@ Pantum — китайский бренд, который за последние
 
 Если вы в Минске, service.stilanabel.by работает с лазерными принтерами и МФУ, включая Kyocera, Canon и Pantum. Мы заправляем картриджи, меняем чипы, диагностируем проблемы с печатью и выезжаем в офис.
 
-<a class="btn btn--primary" href="tel:+375447833725" data-goal="call_article">Позвонить +375 44 783-37-25</a>
-<a class="btn btn--viber" href="viber://chat?number=%2B375447833725" data-goal="viber_article">Viber</a>
-<a class="btn btn--tg" href="https://t.me/StilanaBel" target="_blank" rel="noopener" data-goal="tg_article">Telegram</a>
+<div class="actions">
+  <a class="btn btn--primary" href="tel:+375447833725" data-goal="call_article">Позвонить +375 44 783-37-25</a>
+  <a class="btn btn--viber" href="viber://chat?number=%2B375447833725" data-goal="viber_article">Viber</a>
+  <a class="btn btn--tg" href="https://t.me/StilanaBel" target="_blank" rel="noopener" data-goal="tg_article">Telegram</a>
+</div>
 
 <p class="note">Подскажем, можно ли решить проблему на месте, или нужна замена расходников.</p>
 

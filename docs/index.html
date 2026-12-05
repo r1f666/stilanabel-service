@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Заправка картриджей и ремонт принтеров в Минске — выезд в офис | СтиланаБел
+title: Заправка картриджей и ремонт принтеров в Минске — выезд в офис
 description: Заправка картриджей от 22 BYN и ремонт принтеров от 35 BYN с выездом в офис по Минску. Гарантия 6 месяцев, документы с НДС, каждая 7-я заправка бесплатно.
 keywords: заправка картриджей Минск, ремонт принтеров Минск, сервисный центр оргтехники, заправка картриджей от 22 BYN, ремонт принтеров от 35 BYN, выезд мастера Минск, обслуживание принтеров, заправка картриджей с НДС
 ---
@@ -25,8 +25,8 @@ keywords: заправка картриджей Минск, ремонт при�
   ]
 }
 </script>
-<main id="main">
-  <section class="hero">
+<section class="hero">
+</section>
     <div class="wrap hero__grid">
       <div class="hero__text">
         <p class="badge">Каждая 7-я заправка — за наш счёт</p>
@@ -172,7 +172,7 @@ keywords: заправка картриджей Минск, ремонт при�
       <div class="blog-list">
         {% for post in site.posts limit: 3 %}
         <article class="blog-card">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %B %Y' }}</time>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}"</time>
           <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
           <p class="blog-card__excerpt">{{ post.description | escape }}</p>
           <a class="blog-card__link" href="{{ post.url }}">Читать далее →</a>
