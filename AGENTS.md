@@ -10,19 +10,16 @@
 ```
 ├── .github/workflows/pages.yml   # GitHub Actions: сборка Jekyll → GitHub Pages (ветка main)
 ├── .gitignore
-├── wrangler.toml                 # Cloudflare Pages (альтернативный деплой)
 ├── docs/
 │   ├── index.html                # Главная страница (Jekyll layout: default, SEO-фронтматтер)
 │   ├── 404.html                  # Страница 404
-│   ├── sitemap.xml               # Карта сайта для поисковиков
 │   ├── llms.txt                  # Описание сайта для AI-агентов
 │   ├── favicon.svg               # Фавикон (CMYK-квадрат 4 цвета)
 │   ├── site.webmanifest          # PWA-манифест
 │   ├── _config.yml               # Jekyll-конфиг (permalink, plugins, url)
-│   ├── _headers                  # Cloudflare security headers
 │   ├── robots.txt                # Правила индексации
 │   ├── CNAME                     # Кастомный домен
-│   ├── Gemfile                   # Ruby-зависимости (jekyll, плагины, minima)
+│   ├── Gemfile                   # Ruby-зависимости (jekyll, плагины)
 │   ├── css/
 │   │   └── style.css             # Все стили (один файл, ~273 строки)
 │   ├── js/
@@ -53,8 +50,7 @@
 ## Технологии
 
 - **Jekyll** — генератор статических сайтов (обработка `_posts/`, `_layouts/`)
-- **GitHub Pages** — основной хостинг (ветка `main` → `pages.yml` → `_site` → GitHub Pages)
-- **Cloudflare Pages** — альтернативный деплой (`wrangler.toml`, директория `./docs`)
+- **GitHub Pages** — единственный хостинг (ветка `main` → `pages.yml` → `_site` → GitHub Pages)
 - **Чистый HTML/CSS/JS** — без фреймворков, без сборщиков
 - **Шрифты**: Onest (основной) + Unbounded (заголовки) через Google Fonts
 
@@ -103,19 +99,8 @@
 ### `docs/js/main.js` — Скрипт
 - Автообновление года в футере
 - Отправка целей в Яндекс.Метрику и GA4 по клику на `[data-goal]` элементы
-- `YM_ID = 0` — нужно заменить на реальный ID для работы Метрики
+- `YM_ID = 0` — нужно заменить на реаль��ый ID для работы Метрики
 - Бургер-меню: открытие/закрытие, скрытие при прокрутке >100px, сброс при ресайзе >900px
-
-### `wrangler.toml` — Cloudflare Pages
-```toml
-name = "stilanabel-service"
-compatibility_date = "2024-03-20"
-[assets]
-directory = "./public"
-[[routes]]
-pattern = "service.stilanabel.by/*"
-zone_name = "stilanabel.by"
-```
 
 ### `.github/workflows/pages.yml` — GitHub Actions
 - Триггер: push в `main` или `workflow_dispatch`
@@ -161,8 +146,7 @@ breadcrumbs:
 6. `2026-11-29-obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027.md` — «Обзор лазерных МФУ и принтеров для офиса 2027: Kyocera, Canon, Pantum» — URL: `/blog/obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027/`
 
 ### Структура контента статьи
-- Вводный абзац (контекст + авторитет «Мы в «СтиланаБел»…»)
-- Заголовки `##` для разделов
+- Вводный абзац (контекст + авторитет «Мы в «СтиланаБел»…»)\n- Заголовки `##` для разделов
 - **Что делать:** — жирный текст + совет
 - Чек-листы через `- [ ]`
 - CTA в конце (призыв к действию)
@@ -177,17 +161,12 @@ breadcrumbs:
 - Description: «Заправка картриджей от 22 BYN и ремонт принтеров от 35 BYN…»
 - Canonical: `https://service.stilanabel.by/`
 - OG: 1200×630, `og-image.png`
-- JSON-LD: LocalBusiness (телефон, email, цены, foundingDate: 2016)
+- JSON-LD: LocalBusiness (телефон, email, цены, foundingDate: 2016, address, priceRange)
 
 ### Статьи (`_layouts/default.html` для `layout: post`)
 - OG type: `article`
 - `article:published_time` из `page.date`
 - Canonical: `{{ site.url }}{{ page.url }}`
-
-### sitemap.xml
-- Ручное обновление при добавлении статей
-- URL-формат: `https://service.stilanabel.by/blog/slug/`
-- Приоритет: главная 1.0, статьи 0.6, блог 0.5
 
 ### llms.txt
 - Описание компании, услуг, цен
@@ -234,15 +213,13 @@ HP, Canon, Brother, Samsung, Epson, Kyocera, Xerox, Ricoh
 1. Создать файл `docs/_posts/YYYY-MM-DD-kratkoe-nazvanie.md`
 2. Заполнить YAML-фронтматтер (`layout`, `title`, `date`, `description`, `keywords`, `breadcrumbs`)
 3. Написать контент: вводный абзац, разделы `##`, советы, CTA
-4. Обновить `docs/sitemap.xml` (добавить URL статьи: `/blog/slug/`)
-5. Обновить `docs/llms.txt` (добавить ссылку в раздел «Блог»)
-6. Коммит и push
+4. Обновить `docs/llms.txt` (добавить ссылку в раздел «Блог»)
+5. Коммит и push
 
 ### Изменение конфигурации
 - **_config.yml** — Jekyll-конфиг (permalink, plugins, url)
 - **robots.txt** — правила индексации
-- **_headers** — Cloudflare security headers
-- **Gemfile** — Ruby-зависимости (jekyll, плагины, minima)
+- **Gemfile** — Ruby-зависимости (jekyll, плагины)
 - **CNAME** — кастомный домен
 
 ### Изменение стилей
@@ -257,7 +234,6 @@ HP, Canon, Brother, Samsung, Epson, Kyocera, Xerox, Ricoh
 
 ### Деплой
 - **GitHub Pages**: push в `main` → авто-сборка через `pages.yml`
-- **Cloudflare**: `wrangler pages deploy docs/` (требует `./public` — нужна переадресация)
 
 ---
 
@@ -274,7 +250,6 @@ HP, Canon, Brother, Samsung, Epson, Kyocera, Xerox, Ricoh
 9. **Дата** — дублируется в имени файла и в YAML-фронтматтере (`date: YYYY-MM-DD`)
 10. **Keywords** — обязательно добавлять в фронтматтер каждой статьи
 11. **Главная страница** — использует Jekyll layout `default`, фронтматтер задаёт SEO-метаданные
-12. **_config.yml** — Jekyll-конфиг: `permalink: /blog/:slug/`, плагины `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`
+12. **_config.yml** — Jekyll-конфиг: `permalink: /blog/:slug/`, плагины `jekyll-feed`, `jekyll-sitemap`
 13. **robots.txt** — разрешает индексацию всех страниц, указывает `sitemap.xml`
-14. **_headers** — Cloudflare security headers (CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy)
-15. **CNAME** — содержит `service.stilanabel.by` для кастомного домена
+14. **CNAME** — содержит `service.stilanabel.by` для кастомного домена
