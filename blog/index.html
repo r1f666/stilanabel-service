@@ -1,26 +1,35 @@
 ---
 layout: default
-title: "Блог — разборы поломок, картриджи и обслуживание принтеров"
-description: "База знаний сервисного центра «СтиланаБел»: почему принтер печатает бледно или полосами, как выбрать картридж, когда заправлять или менять технику, реальные кейсы выездов в Минске."
-keywords: блог сервисного центра, заправка картриджей, ремонт принтеров, советы по обслуживанию оргтехники, чистка картриджей, обслуживание принтеров, кейсы ремонта принтеров
+title: "База знаний — разборы симптомов и неисправностей принтеров"
+description: "Все материалы сервисной базы знаний «СтиланаБел»: диагностика по симптомам и моделям HP, Brother, Epson и Pantum, картриджи и расходники, эксплуатация техники и реальные кейсы выездов в Минске."
+keywords: "база знаний по ремонту принтеров, диагностика принтера, неисправности принтеров, HP LaserJet P1102, Brother DCP-1510R, Epson L3150, картриджи, кейсы ремонта принтеров"
 breadcrumbs:
   - text: Главная
     url: /
-  - text: Блог
+  - text: База знаний
 ---
 <section class="section">
   <div class="wrap">
-    <h1>Блог</h1>
-    <p class="sub">Практические советы от наших сервисных инженеров. Здесь — разборы симптомов и поломок, всё о картриджах, правила эксплуатации техники в офисе и реальные кейсы выездов по Минску.</p>
+    <h1>База знаний</h1>
+    <p class="sub">Разборы симптомов и неисправностей принтеров, справочники по картриджам, материалы по эксплуатации техники и реальные кейсы выездов в офисы Минска. Ищите по слову или выбирайте тему.</p>
 
     {% if site.posts.size > 0 %}
-    <div class="filter-bar" role="group" aria-label="Фильтр статей по теме" data-filter-bar>
+    <div class="kb-search">
+      <label class="kb-search__label" for="kb-search">Поиск по базе знаний</label>
+      <input class="kb-search__input" id="kb-search" type="search" name="q" placeholder="Например: полосы, HP P1102, замятие, Epson" autocomplete="off" data-kb-search>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Фильтр материалов по теме" data-filter-bar>
       <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все</button>
       <button type="button" class="filter-btn" data-filter="diagnostika" aria-pressed="false">Диагностика</button>
+      <button type="button" class="filter-btn" data-filter="modeli" aria-pressed="false">Модели</button>
       <button type="button" class="filter-btn" data-filter="kartridzhi" aria-pressed="false">Картриджи</button>
-      <button type="button" class="filter-btn" data-filter="ofis" aria-pressed="false">Офис</button>
+      <button type="button" class="filter-btn" data-filter="profilaktika" aria-pressed="false">Эксплуатация</button>
       <button type="button" class="filter-btn" data-filter="keysy" aria-pressed="false">Кейсы</button>
     </div>
+
+    <p class="filter-count" data-filter-count aria-live="polite">Показано материалов: {{ site.posts.size }}</p>
+
     <div class="blog-list" data-filter-list>
       {% for post in site.posts %}
       <article class="blog-card" data-cat="{{ post.categories | join: ' ' }}">
@@ -30,10 +39,12 @@ breadcrumbs:
           <span class="blog-card__cat blog-card__cat--case">Кейс из практики</span>
           {% elsif post.categories contains 'diagnostika' %}
           <span class="blog-card__cat">Диагностика</span>
+          {% elsif post.categories contains 'modeli' %}
+          <span class="blog-card__cat">Модели</span>
           {% elsif post.categories contains 'kartridzhi' %}
           <span class="blog-card__cat">Картриджи</span>
-          {% elsif post.categories contains 'ofis' %}
-          <span class="blog-card__cat">Офис</span>
+          {% elsif post.categories contains 'profilaktika' %}
+          <span class="blog-card__cat">Эксплуатация</span>
           {% endif %}
         </div>
         <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
@@ -42,8 +53,9 @@ breadcrumbs:
       </article>
       {% endfor %}
     </div>
+    <p class="filter-empty is-hidden" data-filter-empty>По запросу ничего не нашлось. Попробуйте другое слово или выберите тему «Все».</p>
     {% else %}
-    <p>Статей пока нет. Скоро добавим!</p>
+    <p>Материалов пока нет. Скоро добавим!</p>
     {% endif %}
   </div>
 </section>

@@ -73,27 +73,48 @@
     });
   }
 
-  // Фильтр статей в блоге: кнопки с data-filter, карточки с data-cat
+  // Фильтр и поиск по базе знаний: категории data-filter + текстовый поиск
   var filterBar = document.querySelector('[data-filter-bar]');
   var filterList = document.querySelector('[data-filter-list]');
+  var searchInput = document.querySelector('[data-kb-search]');
+  var filterCount = document.querySelector('[data-filter-count]');
+  var filterEmpty = document.querySelector('[data-filter-empty]');
   if (filterBar && filterList) {
+    var activeFilter = 'all';
     var filterButtons = filterBar.querySelectorAll('[data-filter]');
     var filterCards = filterList.querySelectorAll('[data-cat]');
+
+    function applyFilters() {
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var visible = 0;
+
+      Array.prototype.forEach.call(filterCards, function (card) {
+        var cats = ' ' + (card.getAttribute('data-cat') || '').replace(/\s+/g, ' ').trim() + ' ';
+        var catMatch = activeFilter === 'all' || cats.indexOf(' ' + activeFilter + ' ') !== -1;
+        var textMatch = !query || (card.textContent || '').toLowerCase().indexOf(query) !== -1;
+        var show = catMatch && textMatch;
+        card.classList.toggle('is-hidden', !show);
+        if (show) visible++;
+      });
+
+      if (filterCount) filterCount.textContent = 'Показано материалов: ' + visible;
+      if (filterEmpty) filterEmpty.classList.toggle('is-hidden', visible !== 0);
+    }
 
     filterBar.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-filter]');
       if (!btn) return;
-      var filter = btn.getAttribute('data-filter');
+      activeFilter = btn.getAttribute('data-filter');
 
       Array.prototype.forEach.call(filterButtons, function (b) {
         b.setAttribute('aria-pressed', String(b === btn));
       });
-
-      Array.prototype.forEach.call(filterCards, function (card) {
-        var cats = ' ' + (card.getAttribute('data-cat') || '').replace(/\s+/g, ' ').trim() + ' ';
-        var show = filter === 'all' || cats.indexOf(' ' + filter + ' ') !== -1;
-        card.classList.toggle('is-hidden', !show);
-      });
+      applyFilters();
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('search', applyFilters);
+    }
   }
 })();
