@@ -1,0 +1,44 @@
+---
+layout: default
+title: "Кейсы выездных работ — ремонт и заправка принтеров в Минске"
+description: "Реальные кейсы выездного сервиса «СтиланаБел»: что ломалось у принтеров в офисах Минска, как мы диагностировали и чинили на месте, сколько времени это заняло и сколько стоило."
+keywords: кейсы ремонта принтеров, выездной сервис принтеров Минск, заправка картриджей на месте, ремонт принтера в офисе, HP LaserJet P1102 ремонт, кейсы СтиланаБел
+breadcrumbs:
+  - text: Главная
+    url: /
+  - text: Кейсы выездов
+---
+<section class="section">
+  <div class="wrap">
+    <h1>Кейсы выездных работ</h1>
+    <p class="sub">Реальные выезды в офисы Минска: модель техники, симптом, что сделали на месте, сколько времени заняло и во сколько обошлось. Без выдуманных историй — только работа, которую мы выполнили.</p>
+
+    {% assign cases = site.categories.keysy %}
+    {% if cases.size > 0 %}
+    <div class="cases-list">
+      {% for post in cases %}
+      <article class="case-teaser">
+        <div class="blog-card__meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+          <span class="blog-card__cat blog-card__cat--case">Кейс из практики</span>
+        </div>
+        <h2 class="case-teaser__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        {% if post.case %}
+        <div class="case-card case-card--flat">
+          {% include case-card.html case=post.case %}
+        </div>
+        {% endif %}
+        <p class="case-teaser__excerpt">{{ post.description | escape }}</p>
+        <a class="blog-card__link" href="{{ post.url }}">Читать кейс полностью →</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Кейсы скоро появятся.</p>
+    {% endif %}
+
+    {% include cta-box.html %}
+
+    <p class="cta-line"><a href="/blog/">← Все статьи блога</a> · <a href="/#prices">Цены на заправку и ремонт</a></p>
+  </div>
+</section>

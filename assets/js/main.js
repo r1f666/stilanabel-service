@@ -6,8 +6,7 @@
   if (y) y.textContent = new Date().getFullYear();
 
   // Цели аналитики: клики по телефону, Viber, Telegram, почте.
-  // Работает, если подключена Яндекс.Метрика (ym) и/или GA4 (gtag).
-  // Номер счётчика Метрики впишите в YM_ID.
+  // Счётчики Метрики и GA4 подключены один раз в _includes/head.html.
   var YM_ID = 113988087;
 
   document.addEventListener('click', function (e) {
@@ -28,37 +27,40 @@
     var scrollThreshold = 100;
     var ticking = false;
 
-    burger.addEventListener('click', function () {
-      menuOpen = !menuOpen;
+    function setMenu(open) {
+      menuOpen = open;
       burger.setAttribute('aria-expanded', String(menuOpen));
       mobileNav.hidden = !menuOpen;
+    }
+
+    burger.addEventListener('click', function () {
+      setMenu(!menuOpen);
     });
 
     // Закрыть при клике на ссылку
     mobileNav.addEventListener('click', function () {
-      menuOpen = false;
-      burger.setAttribute('aria-expanded', 'false');
-      mobileNav.hidden = true;
+      setMenu(false);
+    });
+
+    // Закрыть по Escape
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && menuOpen) {
+        setMenu(false);
+        burger.focus();
+      }
     });
 
     // Сбросить при ресайзе выше 900px
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) {
-        menuOpen = false;
-        burger.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      }
+      if (window.innerWidth > 900 && menuOpen) setMenu(false);
     });
 
     // Мобильное меню появляется при прокрутке вниз
     function updateMobileNavVisibility() {
-      var scrollY = window.scrollY;
-      if (scrollY > scrollThreshold) {
+      if (window.scrollY > scrollThreshold) {
         mobileNav.hidden = !menuOpen;
       } else {
-        menuOpen = false;
-        burger.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
+        setMenu(false);
       }
       ticking = false;
     }
@@ -68,6 +70,30 @@
         window.requestAnimationFrame(updateMobileNavVisibility);
         ticking = true;
       }
+    });
+  }
+
+  // Фильтр статей в блоге: кнопки с data-filter, карточки с data-cat
+  var filterBar = document.querySelector('[data-filter-bar]');
+  var filterList = document.querySelector('[data-filter-list]');
+  if (filterBar && filterList) {
+    var filterButtons = filterBar.querySelectorAll('[data-filter]');
+    var filterCards = filterList.querySelectorAll('[data-cat]');
+
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      var filter = btn.getAttribute('data-filter');
+
+      Array.prototype.forEach.call(filterButtons, function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+
+      Array.prototype.forEach.call(filterCards, function (card) {
+        var cats = ' ' + (card.getAttribute('data-cat') || '').replace(/\s+/g, ' ').trim() + ' ';
+        var show = filter === 'all' || cats.indexOf(' ' + filter + ' ') !== -1;
+        card.classList.toggle('is-hidden', !show);
+      });
     });
   }
 })();

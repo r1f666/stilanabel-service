@@ -172,7 +172,8 @@ p{margin:0 0 1em}
   .dock a:nth-child(3){background:var(--tg)}
 }
 /* Breadcrumbs */
-.breadcrumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:16px 0;font-size:.92rem;color:var(--muted)}
+.breadcrumbs{padding:16px 0;font-size:.92rem;color:var(--muted)}
+.breadcrumbs .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .breadcrumbs a{color:var(--muted);text-decoration:none;transition:color .15s ease}
 .breadcrumbs a:hover{color:var(--ink);text-decoration:underline}
 .breadcrumbs__current{color:var(--ink);font-weight:500}
@@ -270,4 +271,112 @@ p{margin:0 0 1em}
   .post-nav__links a{font-size:.85rem;padding:6px 12px}
   .blog-list{gap:16px}
   .blog-card{padding:18px}
+}
+
+/* ==========================================================================
+   Новые компоненты: симптомы, диагностическая таблица, кейсы, фильтр, CTA
+   ========================================================================== */
+
+/* Симптомы на главной */
+.symptom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.symptom-card{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.symptom-card::after{content:'→';flex:none;color:var(--muted);font-weight:500;transition:transform .15s ease,color .15s ease}
+.symptom-card:hover{border-color:var(--c);box-shadow:0 6px 18px rgba(13,27,42,.08);transform:translateY(-1px);text-decoration:none}
+.symptom-card:hover::after{color:var(--c);transform:translateX(3px)}
+
+/* Диагностическая таблица «симптом → причина → действие → цена» */
+.diag-block{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.diag-block__title{font-size:clamp(1.2rem,2.4vw,1.5rem);margin-bottom:10px}
+.diag-block .tablewrap{margin-top:20px}
+.diag-table{width:100%;border-collapse:collapse;min-width:680px}
+.diag-table th,.diag-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.5}
+.diag-table thead th{font-family:var(--font);font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#fbfcfd;white-space:nowrap}
+.diag-table tbody th{width:23%;font-weight:600;color:var(--ink)}
+.diag-table td{color:#33435a}
+.diag-table td:last-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.diag-table tbody tr:last-child>*{border-bottom:0}
+
+/* Карточка кейса */
+.case-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:.76rem;font-weight:600;letter-spacing:.05em;line-height:1.4;text-transform:uppercase}
+.case-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--y)}
+.case-card{margin:0 0 28px;padding:20px 24px 22px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r);background:var(--paper)}
+.case-card__title{margin:0 0 14px;font-family:var(--head);font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.case-card__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0}
+.case-card__row{padding:11px 0;border-top:1px dashed var(--line)}
+.case-card__row dt{margin:0 0 2px;font-size:.72rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.case-card__row dd{margin:0;font-weight:600;font-size:.95rem;line-height:1.45;color:var(--ink)}
+.case-card--flat{margin:0 0 16px;border-left-width:1px;background:#fff}
+
+/* Список кейсов */
+.cases-list{display:grid;gap:22px;margin-top:28px}
+.case-teaser{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:#fff;transition:box-shadow .15s ease,border-color .15s ease}
+.case-teaser:hover{box-shadow:0 6px 20px rgba(13,27,42,.08);border-color:var(--c)}
+.case-teaser__title{font-size:clamp(1.15rem,2.3vw,1.4rem);line-height:1.3;margin:0 0 16px}
+.case-teaser__title a{text-decoration:none}
+.case-teaser__title a:hover{text-decoration:underline}
+.case-teaser__excerpt{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+
+/* Категории и фильтр в блоге */
+.blog-card__meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.blog-card__meta time{display:inline-block;margin:0;font-size:.85rem;color:var(--muted)}
+.blog-card__cat{display:inline-flex;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper);font-size:.7rem;font-weight:600;letter-spacing:.05em;line-height:1.5;text-transform:uppercase;color:var(--muted)}
+.blog-card__cat--case{border-color:var(--ink);background:var(--ink);color:#fff}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px}
+.filter-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:500 .92rem/1 var(--font);padding:10px 16px;min-height:40px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.filter-btn:hover{border-color:var(--ink)}
+.filter-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.is-hidden{display:none !important}
+
+/* CTA-блок в конце статей и на странице кейсов */
+.cta-box{margin:40px 0 0;padding:26px 28px;border-radius:var(--r);background:linear-gradient(135deg,var(--ink) 0%,#18314d 100%);color:#fff}
+.cta-box h2{margin:0 0 10px;font-size:clamp(1.25rem,2.6vw,1.55rem);color:#fff}
+.cta-box p{margin:0 0 14px;max-width:56ch;color:#d5deea}
+.cta-box p:last-child{margin-bottom:0}
+.cta-box .cta-box__phone{font-weight:600;color:#fff}
+.cta-box__phone a{color:#fff;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:4px}
+.cta-box .actions{margin:18px 0 0}
+.cta-box .btn--primary{background:var(--y);color:var(--ink)}
+.cta-box .btn--primary:hover{box-shadow:0 4px 14px rgba(0,0,0,.28)}
+
+/* Дата в карточках «Читайте также» */
+.post-nav__card-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+
+/* FAQ-аккордеон в статьях */
+.post__body details{margin:12px 0;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+.post__body details summary{position:relative;padding:14px 44px 14px 18px;cursor:pointer;list-style:none;font-weight:600;color:var(--ink);line-height:1.45}
+.post__body details summary::-webkit-details-marker{display:none}
+.post__body details summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:var(--head);font-size:1.15rem;color:var(--c);line-height:1}
+.post__body details[open] summary::after{content:'−'}
+.post__body details[open] summary{border-bottom:1px solid var(--line);background:var(--paper)}
+.post__body details p{margin:14px 18px 16px;font-size:.97rem}
+
+@media (max-width:900px){
+  .symptom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .symptom-grid{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .symptom-card{min-height:0;padding:16px 18px}
+  .diag-block{margin-top:36px;padding-top:30px}
+  .diag-block .tablewrap{border:0;background:transparent;overflow:visible;border-radius:0}
+  .diag-table{display:block;min-width:0}
+  .diag-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .diag-table tbody,.diag-table tr,.diag-table th,.diag-table td{display:block;width:auto}
+  .diag-table tbody tr{margin-bottom:12px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+  .diag-table tbody tr:last-child{margin-bottom:0}
+  .diag-table tbody th,.diag-table tbody td{padding:0;border:0;white-space:normal}
+  .diag-table tbody th{width:auto;margin-bottom:10px;font-family:var(--head);font-size:1.02rem;font-weight:500;line-height:1.3}
+  .diag-table tbody td{margin-top:8px;font-size:.92rem}
+  .diag-table tbody td::before{content:attr(data-label);display:block;margin-bottom:1px;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .diag-table tbody td:last-child{white-space:normal}
+  .case-card{padding:18px}
+  .case-card__grid{grid-template-columns:1fr;gap:0}
+  .cta-box{padding:22px 18px}
+  .cases-list{gap:16px}
+  .case-teaser{padding:18px}
+  .case-teaser__title{font-size:1.15rem}
+  .filter-bar{gap:6px}
+  .filter-btn{padding:9px 14px;font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .symptom-card,.filter-btn,.case-teaser{transition:none}
 }

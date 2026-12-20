@@ -1,0 +1,132 @@
+{%- if page.url == '/' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": {{ site.url | append: '/#localbusiness' | jsonify }},
+  "name": "СтиланаБел — сервис оргтехники",
+  "legalName": "ООО «СтиланаБел»",
+  "url": {{ site.url | append: '/' | jsonify }},
+  "image": {{ site.url | append: '/assets/img/og-image.png' | jsonify }},
+  "logo": {{ site.url | append: '/assets/img/apple-touch-icon.png' | jsonify }},
+  "telephone": "+375447833725",
+  "email": "info@stilanabel.by",
+  "foundingDate": "2016",
+  "areaServed": { "@type": "City", "name": "Минск" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Минск",
+    "addressCountry": "BY"
+  },
+  "priceRange": "от 22 BYN",
+  "description": {{ page.description | default: site.description | jsonify }},
+  "sameAs": ["https://t.me/StilanaBel", "https://stilanabel.by/"],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": "Заправка чёрно-белого картриджа" },
+      "priceCurrency": "BYN",
+      "price": "22"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": "Заправка цветного картриджа" },
+      "priceCurrency": "BYN",
+      "price": "30"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": "Диагностика и ремонт принтеров, МФУ и сканеров" },
+      "priceCurrency": "BYN",
+      "price": "35"
+    }
+  ]
+}
+</script>
+{%- elsif page.layout == 'post' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "image": {{ site.url | append: '/assets/img/og-image.png' | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": "ru",
+  {%- capture article_section -%}
+    {%- if page.categories contains 'keysy' -%}Кейсы из практики
+    {%- elsif page.categories contains 'diagnostika' -%}Диагностика
+    {%- elsif page.categories contains 'kartridzhi' -%}Картриджи
+    {%- elsif page.categories contains 'ofis' -%}Офис
+    {%- else -%}Блог{%- endif -%}
+  {%- endcapture -%}
+  "articleSection": {{ article_section | strip | jsonify }}{% if page.keywords %},
+  "keywords": {{ page.keywords | jsonify }}{% endif %},
+  "author": {
+    "@type": "Organization",
+    "name": "ООО «СтиланаБел»",
+    "url": {{ site.url | append: '/' | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ООО «СтиланаБел»",
+    "logo": { "@type": "ImageObject", "url": {{ site.url | append: '/assets/img/apple-touch-icon.png' | jsonify }} }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ site.url | append: page.url | jsonify }} }
+}
+</script>
+{%- elsif page.url == '/blog/' or page.url == '/cases/' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "url": {{ site.url | append: page.url | jsonify }},
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "СтиланаБел — сервис оргтехники",
+    "url": {{ site.url | append: '/' | jsonify }}
+  }
+}
+</script>
+{%- endif -%}
+
+{%- if page.layout == 'post' and page.faq and page.faq.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in page.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | jsonify }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif -%}
+
+{%- if page.breadcrumbs and page.breadcrumbs.size > 1 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {%- for crumb in page.breadcrumbs %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "name": {{ crumb.text | jsonify }},
+      "item": {% if forloop.last %}{{ site.url | append: page.url | jsonify }}{% else %}{{ site.url | append: crumb.url | jsonify }}{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif -%}

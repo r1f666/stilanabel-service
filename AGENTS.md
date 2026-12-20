@@ -2,193 +2,205 @@
 
 Проект: статический сайт сервисного центра по заправке картриджей и ремонту принтеров в Минске.
 Домен: `service.stilanabel.by`
+Корень Jekyll: `/` (папка `docs/` удалена, сайт собирается из корня репозитория).
 
 ---
 
 ## Структура проекта
 
 ```
-├── .github/workflows/pages.yml   # GitHub Actions: сборка Jekyll → GitHub Pages (ветка main)
+├── .github/workflows/pages.yml   # сборка Jekyll из корня → GitHub Pages
 ├── .gitignore
-├── docs/
-│   ├── index.html                # Главная страница (Jekyll layout: default, SEO-фронтматтер)
-│   ├── 404.html                  # Страница 404
-│   ├── llms.txt                  # Описание сайта для AI-агентов
-│   ├── favicon.svg               # Фавикон (CMYK-квадрат 4 цвета)
-│   ├── site.webmanifest          # PWA-манифест
-│   ├── _config.yml               # Jekyll-конфиг (permalink, plugins, url)
-│   ├── robots.txt                # Правила индексации
-│   ├── CNAME                     # Кастомный домен
-│   ├── Gemfile                   # Ruby-зависимости (jekyll, плагины)
-│   ├── css/
-│   │   └── style.css             # Все стили (один файл, ~273 строки)
-│   ├── js/
-│   │   └── main.js               # Год в футере + цели аналитики (YM/GA4)
-│   ├── img/
-│   │   ├── printer.webp          # Изображение для статьи о полосах
-│   │   ├── og-image.png          # Open Graph изображение (1200×630)
-│   │   ├── apple-touch-icon.png  # Иконка для iOS
-│   │   ├── ink-cartridge-refill.webp  # Иллюстрация: лазерный и струйный картриджи
-│   │   ├── kartridzh-tip.webp     # Иллюстрация: типы картриджей
-│   │   └── laser-cartridge-disassembled.webp  # Иллюстрация: разобранный лазерный картридж
-│   ├── _layouts/
-│   │   ├── default.html          # Базовый шаблон (хедер, футер, хлебные крошки, док-навигация)
-│   │   └── post.html             # Шаблон для статей блога
-│   ├── _posts/                   # Статьи блога (Jekyll posts)
-│   │   ├── 2026-11-03-chistka-printera.md
-│   │   ├── 2026-11-12-printer-privychki.md
-│   │   ├── 2026-11-13-uborka-v-ofise.md
-│   │   ├── 2026-11-15-kak-zapravit-kartridzh-samostoyatelno.md
-│   │   ├── 2026-11-20-kartridzh-dlya-hp-p1102.md
-│   │   └── 2026-11-29-obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027.md
-│   └── blog/
-│       └── index.html            # Страница каталога блога
+├── AGENTS.md
+├── CNAME                         # service.stilanabel.by
+├── Gemfile                       # jekyll ~> 4.3, jekyll-feed, jekyll-sitemap
+├── Gemfile.lock
+├── _config.yml
+├── robots.txt
+├── llms.txt
+├── site.webmanifest
+├── favicon.svg
+├── 404.html
+├── index.html                    # Главная (layout: default)
+├── _layouts/
+│   ├── default.html              # Базовый каркас: head, schema, header, breadcrumbs, content, footer, dock
+│   └── post.html                 # Статья / кейс: бейдж, case-card, контент, CTA, похожие статьи
+├── _includes/
+│   ├── head.html                 # meta, canonical, OG/Twitter, шрифты, CSS, GA4 + Яндекс.Метрика
+│   ├── header.html               # шапка, навигация, бургер, мобильное меню
+│   ├── breadcrumbs.html          # хлебные крошки (обёртка .wrap внутри)
+│   ├── footer.html               # футер
+│   ├── dock.html                 # мобильная панель «Позвонить / Viber / Telegram»
+│   ├── schema.html               # JSON-LD: LocalBusiness / Article / CollectionPage / FAQPage / BreadcrumbList
+│   ├── cta-box.html              # CTA-блок «Не хотите разбираться сами?»
+│   └── case-card.html            # поля кейса (модель, место, симптом, работы, время, цена)
+├── _posts/                       # 9 статей блога (Jekyll posts)
+├── blog/index.html               # База знаний: все статьи + JS-фильтр по категориям
+├── cases/index.html              # Кейсы: вывод site.categories.keysy
+└── assets/
+    ├── css/style.css             # Все стили (один файл, CSS-переменные в :root)
+    ├── js/main.js                # Год в футере, цели аналитики, бургер, фильтр статей
+    └── img/
+        ├── printer.webp
+        ├── og-image.png
+        ├── apple-touch-icon.png
+        ├── ink-cartridge-refill.webp
+        ├── kartridzh-tip.webp
+        └── laser-cartridge-disassembled.webp
 ```
 
 ---
 
-## Технологии
+## Технологии и деплой
 
-- **Jekyll** — генератор статических сайтов (обработка `_posts/`, `_layouts/`)
-- **GitHub Pages** — единственный хостинг (ветка `main` → `pages.yml` → `_site` → GitHub Pages)
-- **Чистый HTML/CSS/JS** — без фреймворков, без сборщиков
-- **Шрифты**: Onest (основной) + Unbounded (заголовки) через Google Fonts
+- **Jekyll 4.4** (`Gemfile`: `jekyll ~> 4.3`, версия зафиксирована в `Gemfile.lock`) — генератор статических сайтов; `permalink: /blog/:slug/`, `timezone: Europe/Minsk`, `lang: ru`.
+- **GitHub Actions** — `.github/workflows/pages.yml`: push в `main` → `bundle exec jekyll build --trace` из корня → artifact `./_site` → `actions/deploy-pages@v4`.
+- **В настройках репозитория GitHub Pages → Source обязательно должно стоять `GitHub Actions`** (не «Deploy from a branch»), иначе встроенный деплой конфликтует с workflow.
+- **Плагины**: `jekyll-feed` (генерирует `/feed.xml`), `jekyll-sitemap` (генерирует `/sitemap.xml`). Ручной sitemap не нужен.
+- **Чистый HTML/CSS/JS** — без фреймворков и сборщиков. Шрифты Onest + Unbounded через Google Fonts.
+- **Исключения сборки** (`exclude` в `_config.yml`): `AGENTS.md`, `Gemfile*`, `.github`, `.idea`, `.gigacode*`, `.gigaide`, `vendor`, `node_modules` и т.п.
 
 ---
 
 ## Ключевые файлы
 
-### `docs/index.html` — Главная страница
-- Jekyll layout: `default`, SEO-фронтматтер (title, description, keywords)
-- Секции: Hero → Факты → Услуги → Цены → Как работаем → Бренды → Отзывы → Контакты → Блог
-- Schema.org JSON-LD (LocalBusiness)
-- Яндекс.Метрика (ID: 113988087) + Google Analytics (G-ZDEPBV5P3Z)
-- `data-goal` атрибуты на кнопках для целей аналитики
-- Выводит 3 последние статьи из блога
+### `index.html` — Главная
+- Jekyll layout: `default`, SEO-фронтматтер (title, description, keywords).
+- Секции: Hero → Факты → **Симптомы (`#symptoms`, `.symptom-grid`)** → Услуги → Цены (`#prices`, таблица цен + `.diag-table` «симптом → причина → что делаем → цена») → Как работаем → Бренды → Отзывы → Контакты → Блог (3 последние статьи).
+- JSON-LD `LocalBusiness` подключается через `_includes/schema.html`, инлайн-скрипта в `index.html` нет.
+- `{{ content }}` вставляется в `<main id="main">` из `default.html` — свой `</main>` в страницах не писать.
 
-### `docs/_layouts/default.html` — Базовый шаблон
-- Общий хедер (логотип, навигация, телефон)
-- Бургер-меню (кнопка `.burger` + `.mobile-nav` dropdown)
-- Skip-link: `<a class="skip" href="#main">`
-- Хлебные крошки: `<nav class="breadcrumbs">` с `<div class="wrap">` — **обёртка обязательна**
-- Футер (ООО «СтиланаБел», УНП, ссылка на интернет-магазин)
-- Док-навигация (мобильная панель: Позвонить / Viber / Telegram)
-- Open Graph: для `post` — `og:type: article`, `article:published_time` из `page.date`, иначе `website`
-- SEO: `<meta name="keywords">` (если есть в фронтматтере), `<meta name="theme-color">`, canonical
-- Яндекс.Метрика и Google Analytics встроены в шаблон
+### `_layouts/default.html`
+- Подключает `head.html`, `schema.html`, `header.html`, `breadcrumbs.html`, `footer.html`, `dock.html`, `assets/js/main.js`.
+- `lang` берётся из `page.lang` / `site.lang` (`ru`).
 
-### `docs/_layouts/post.html` — Шаблон статьи
-- Обёртка `<article class="post">` с хедером (дата, заголовок, описание) и футером (ссылка на блог)
-- Контент статьи в `{{ content }}`
-- Пост-навигация: `.post-nav` — «Читайте также» (список всех постов) + «Полезные страницы» (ссылки на разделы сайта)
+### `_layouts/post.html`
+- Хедер статьи: бейдж «Кейс из практики» (если `categories` содержит `keysy`), дата `%d.%m.%Y`, h1, description.
+- Для кейсов с фронтматтером `case:` выводит `.case-card` через `_includes/case-card.html`.
+- После `{{ content }}`: `_includes/cta-box.html`, ссылка на `/blog/`, `.post-nav`.
+- `.post-nav`: «Читайте также» — 3 самых новых поста с общей категорией, затем добор последними постами сайта (fallback, без дублей); «Полезные разделы» — `/#prices`, `/cases/`, `/blog/`, `/#services`, `/#contacts`.
 
-### `docs/blog/index.html` — Каталог блога
-- Выводит последние 10 статей: `{% for post in site.posts limit: 10 %}`
-- **Важно**: `site.posts` уже отсортирован от новых к старым (НЕ нужно `| reverse`)
-- Карточки: дата, заголовок, описание, ссылка «Читать далее»
+### `_includes/head.html`
+- Уникальные `title`/`description` страницы (из фронтматтера, fallback — `site.title`/`site.description`), `keywords` при наличии.
+- **Self-canonical**: `{{ site.url }}{{ page.url | replace: 'index.html', '' }}` (для главной — `https://service.stilanabel.by/`).
+- OG/Twitter: `og:type=article` для `layout: post`, иначе `website`; изображение `/assets/img/og-image.png` (1200×630).
+- **Аналитика только здесь, один раз**: GA4 `G-ZDEPBV5P3Z` и Яндекс.Метрика `113988087` (с `noscript`). В `main.js` счётчики не дублируются — там только `YM_ID = 113988087` для отправки целей `reachGoal` по `[data-goal]`.
 
-### `docs/css/style.css` — Стили
-- CSS-переменные в `:root` (цвета, шрифты, радиусы)
-- Компоненты: `.wrap`, `.btn`, `.hero`, `.facts`, `.section`, `.item`, `.prices`, `.steps`, `.brands`, `.contact`, `.dock`, `.breadcrumbs`, `.blog-list`, `.blog-card`, `.post`
-- Стили для контента статей: `blockquote`, `code`, `pre`, `figure`, `img`, `mark`, таблицы
-- Адаптив: `900px` и `620px` брейкпоинты
-- Мобильная док-навигация появляется на `≤620px`
-- `prefers-reduced-motion` — отключение анимаций
-- Бургер-меню стили (анимация трансформации span)
+### `_includes/schema.html`
+- Главная (`page.url == '/'`) — `LocalBusiness` (name, legalName, url, image, logo, telephone, email, foundingDate, areaServed Минск, address, priceRange, sameAs, `makesOffer` 22/30/35 BYN). `aggregateRating` не добавлять без реальных отзывов.
+- Статья (`layout: post`) — `Article` (headline, description, image, datePublished, dateModified, author/publisher = ООО «СтиланаБел», mainEntityOfPage, articleSection, keywords).
+- `blog/index.html` и `cases/index.html` — `CollectionPage`.
+- Статьи с фронтматтером `faq:` (список `q`/`a`) — `FAQPage`; вопросы и ответы должны реально быть на странице (блок `<details>`).
+- Все страницы с `breadcrumbs` — `BreadcrumbList` (последний пункт ведёт на `page.url`).
 
-### `docs/js/main.js` — Скрипт
-- Автообновление года в футере
-- Отправка целей в Яндекс.Метрику и GA4 по клику на `[data-goal]` элементы
-- `YM_ID = 0` — нужно заменить на реаль��ый ID для работы Метрики
-- Бургер-меню: открытие/закрытие, скрытие при прокрутке >100px, сброс при ресайзе >900px
+### `_includes/header.html` / `header`
+- Логотип, навигация: Главная, Услуги, Цены, Блог, Кейсы, Контакты; телефон с `data-goal="call_header"`.
+- Бургер (`.burger`, `aria-expanded`, `aria-controls="mobile-nav"`) + `.mobile-nav`.
+- Skip-link `&lt;a class="skip" href="#main"&gt;` в начале `header.html`.
 
-### `.github/workflows/pages.yml` — GitHub Actions
-- Триггер: push в `main` или `workflow_dispatch`
-- Ruby 3.3 через `ruby/setup-ruby@v1` с `bundler-cache: true`, `working-directory: docs`
-- Сборка: `bundle exec jekyll build --trace -d ../_site` (из `docs/`)
-- Артефакт: `_site` (относительно репозитория)
-- Деплой: GitHub Pages (actions/deploy-pages@v4)
-- Permissions: `contents: read`, `pages: write`, `id-token: write`
+### `blog/index.html`
+- Выводит **все** посты (`site.posts` уже отсортирован от новых к старым, `reverse` не нужен).
+- Кнопки-фильтры `data-filter="all|diagnostika|kartridzhi|ofis|keysy"` и карточки с `data-cat="{{ post.categories | join: ' ' }}"`; JS переключает `.is-hidden` и `aria-pressed`.
+- Бейдж категории на карточке: Кейс из практики / Диагностика / Картриджи / Офис.
+
+### `cases/index.html`
+- Отдельная коллекция не нужна: кейсы — обычные посты с `categories: [keysy]`, страница выводит `site.categories.keysy`.
+- Каждая карточка `.case-teaser`: дата, бейдж, заголовок-ссылка, `.case-card` из `post.case`, описание, ссылка «Читать кейс полностью →».
+- Внизу — `_includes/cta-box.html`.
+
+### `assets/js/main.js`
+- Год в футере (`#year`).
+- Отправка целей в Метрику и GA4 по клику на `[data-goal]` (`YM_ID = 113988087`).
+- Бургер-меню: открытие/закрытие, закрытие по Escape, скрытие при прокрутке >100px, сброс при ресайзе >900px.
+- Фильтр статей блога по `data-filter` / `data-cat`.
 
 ---
 
 ## Статьи блога
 
-### Формат поста (`.md` в `docs/_posts/`)
+Формат файла: `_posts/YYYY-MM-DD-slug.md`. URL: `/blog/slug/`.
+
 ```yaml
 ---
 layout: post
-title: "Заголовок статьи"
+title: "Заголовок"
 date: YYYY-MM-DD
-description: "Описание для сниппета и OG"
+description: "Уникальное описание для сниппета и OG"
+keywords: "ключевые слова"
 breadcrumbs:
   - text: Главная
     url: /
   - text: Блог
     url: /blog/
-  - text: Заголовок статьи
+  - text: Короткий заголовок
+categories: [diagnostika]   # diagnostika | kartridzhi | ofis | keysy
+case:                       # только для кейсов (categories: [keysy])
+  model: "HP LaserJet P1102"
+  place: "Офис на Немиге, 12 сотрудников"
+  symptom: "Серый фон и чёрные полосы по краям листа"
+  work: "Чистка бункера, замена барабана и ракеля, заправка, сброс чипа"
+  time: "40 минут на месте"
+  price: "40 BYN с НДС"
+faq:                        # опционально; обязательно синхронно с видимым FAQ на странице
+  - q: "Вопрос?"
+    a: "Ответ."
 ---
 ```
 
-### Правила именования файлов
-- Формат: `YYYY-MM-DD-kratkoe-nazvanie.md`
-- Разделитель: дефис `-`
-- Строчные буквы, латиница
-- Дата в имени файла + дата в YAML-фронтматтере (`date:`)
-- Пример: `2026-11-03-chistka-printera.md`, `2026-11-20-kartridzh-dlya-hp-p1102.md`
+### Текущие статьи (9)
+1. `2026-11-03-chistka-printera.md` — «Почему принтер печатает с полосами…» — `diagnostika`
+2. `2026-11-12-printer-privychki.md` — «Принтер в офисе: 5 привычек…» — `ofis`
+3. `2026-11-13-uborka-v-ofise.md` — «Уборка в офисе и техника…» — `ofis`
+4. `2026-11-15-kak-zapravit-kartridzh-samostoyatelno.md` — «Как заправить картридж самостоятельно» — `kartridzhi` (+ `faq`)
+5. `2026-11-20-kartridzh-dlya-hp-p1102.md` — «Какой картридж нужен, как проверить и сколько стоит заправка» — `kartridzhi` (+ `faq`)
+6. `2026-11-29-obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027.md` — Обзор лазерных МФУ и принтеров для офиса 2027 — `ofis` (+ `faq`)
+7. `2026-12-02-printer-pechataet-bledno-polosy.md` — «Принтер печатает бледно или полосами: 7 причин…» — `diagnostika`
+8. `2026-12-06-kartridzh-ili-novyj-printer-v-minske.md` — «Заправлять картридж или покупать новый…» — `kartridzhi`
+9. `2026-12-10-keys-hp-p1102-ofis-nemiga.md` — «Кейс: HP LaserJet P1102 в офисе на Немиге…» — `keysy` (+ `case`)
 
-### Текущие статьи
-1. `2026-11-03-chistka-printera.md` — «Почему принтер печатает с полосами…» — URL: `/blog/chistka-printera/`
-2. `2026-11-12-printer-privychki.md` — «Принтер в офисе: 5 привычек…» — URL: `/blog/printer-privychki/`
-3. `2026-11-13-uborka-v-ofise.md` — «Уборка в офисе и техника…» — URL: `/blog/uborka-v-ofise/`
-4. `2026-11-15-kak-zapravit-kartridzh-samostoyatelno.md` — «Как заправить картридж самостоятельно…» — URL: `/blog/kak-zapravit-kartridzh-samostoyatelno/`
-5. `2026-11-20-kartridzh-dlya-hp-p1102.md` — «Какой картридж нужен, как проверить и сколько стоит заправка» — URL: `/blog/kartridzh-dlya-hp-p1102/`
-6. `2026-11-29-obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027.md` — «Обзор лазерных МФУ и принтеров для офиса 2027: Kyocera, Canon, Pantum» — URL: `/blog/obzor-lazernykh-mfu-i-printserev-dlya-ofisa-2027/`
-
-### Структура контента статьи
-- Вводный абзац (контекст + авторитет «Мы в «СтиланаБел»…»)\n- Заголовки `##` для разделов
-- **Что делать:** — жирный текст + совет
-- Чек-листы через `- [ ]`
-- CTA в конце (призыв к действию)
-- Изображения: `![alt](/img/filename.webp)`
+### Правила для статей
+- Обязательный фронтматтер: `layout`, `title`, `date`, `description`, `keywords`, `breadcrumbs`, `categories`.
+- Контент: вводный абзац, разделы `##`, конкретика и цифры, CTA в конце (общий `.cta-box` добавляется шаблоном — дублировать кнопки в тексте не нужно).
+- В каждой статье — 2–3 контекстные внутренние ссылки на другие материалы и/или `/#prices`, `/#contacts`.
+- Изображения в markdown заменять на `<img src="/assets/img/..." alt="..." width="..." height="..." loading="lazy" decoding="async">` (реальные размеры, чтобы не было CLS).
+- Вопросы FAQ оформлять `<details><summary><strong>…</strong></summary><p>…</p></details>` и дублировать в `faq:` фронтматтера.
+- Кейсы помечать `categories: [keysy]` и заполнять `case:` — они попадают в `/cases/` и получают `.case-card`.
 
 ---
 
-## SEO и мета-данные
+## SEO и перелинковка
 
-### Главная страница (`index.html`)
-- Title: «Заправка картриджей и ремонт принтеров в Минске — выезд в офис | СтиланаБел»
-- Description: «Заправка картриджей от 22 BYN и ремонт принтеров от 35 BYN…»
-- Canonical: `https://service.stilanabel.by/`
-- OG: 1200×630, `og-image.png`
-- JSON-LD: LocalBusiness (телефон, email, цены, foundingDate: 2016, address, priceRange)
+- Self-canonical на всех страницах через `_includes/head.html`.
+- Уникальные `title`/`description` у каждой страницы и статьи.
+- JSON-LD: `LocalBusiness` (главная), `Article` + `FAQPage` + `BreadcrumbList` (статьи), `CollectionPage` + `BreadcrumbList` (блог, кейсы).
+- Хлебные крошки всегда в `<div class="wrap">` внутри `.breadcrumbs` (см. `_includes/breadcrumbs.html`).
+- `llms.txt` — актуальный список страниц и статей для AI-агентов; обновлять при добавлении статей/разделов.
+- `robots.txt` — `Allow: /` + `Sitemap: https://service.stilanabel.by/sitemap.xml`.
+- Внутренние ссылки на статьи — относительные (`/blog/slug/`), на главную — `/#prices`, `/#services`, `/#contacts`.
 
-### Статьи (`_layouts/default.html` для `layout: post`)
-- OG type: `article`
-- `article:published_time` из `page.date`
-- Canonical: `{{ site.url }}{{ page.url }}`
+---
 
-### llms.txt
-- Описание компании, услуг, цен
-- Ссылки на все страницы сайта
-- Список статей блога с описаниями
+## CSS-компоненты (`assets/css/style.css`)
+- Палитра CMYK в `:root`: `--c`, `--m`, `--y`, `--k`, `--ink`, `--paper`, `--muted`, `--line`, `--viber`, `--tg`.
+- Базовые классы: `.wrap`, `.btn` (`--primary`, `--viber`, `--tg`, `--light`, `--ghost`), `.hero`, `.facts`, `.section`, `.section--tint`, `.item`, `.prices`, `.steps`, `.brands`, `.contact`, `.dock`, `.breadcrumbs`, `.blog-list`, `.blog-card`, `.post`, `.post-nav`.
+- Новые компоненты (в конце файла): `.symptom-grid` / `.symptom-card`, `.diag-block` / `.diag-table` (адаптив: на ≤620px строки превращаются в карточки через `data-label`), `.case-badge`, `.case-card` / `.case-card__grid` / `.case-card__row`, `.case-teaser` / `.cases-list`, `.blog-card__meta` / `.blog-card__cat`, `.filter-bar` / `.filter-btn` / `.is-hidden`, `.cta-box`.
+- Адаптив: `@media (max-width:900px)` и `@media (max-width:620px)`; мобильный док — на ≤620px.
+- `prefers-reduced-motion` отключает анимации и переходы.
+- Стили `details` в статьях (FAQ-аккордеон) — `.post__body details`.
 
 ---
 
 ## Контакты и данные компании
 
-- **Название**: ООО «СтиланаБел»
+- **Название**: ООО «СтиланаБел» (бренд «СтиланаБел Сервис»)
 - **УНП**: 192626415
 - **Регистрация**: Мингорисполком, 29.03.2016
-- **С**: 2016 года
-- **Телефон**: +375 44 783-37-25
+- **Телефон**: +375 44 783-37-25 (`tel:+375447833725`)
 - **Email**: info@stilanabel.by
-- **Viber**: viber://chat?number=%2B375447833725
+- **Viber**: `viber://chat?number=%2B375447833725`
 - **Telegram**: https://t.me/StilanaBel
 - **Город**: Минск
 - **Сопутствующий сайт**: https://stilanabel.by/ (интернет-магазин)
-
----
 
 ## Цены
 
@@ -197,66 +209,23 @@ breadcrumbs:
 | Заправка ч/б картриджа | от 22 BYN |
 | Заправка цветного картриджа | от 30 BYN |
 | Диагностика и ремонт | от 35 BYN |
+| Замена фотобарабана и ракеля с заправкой (кейс HP 85A) | 40 BYN |
 | Каждая 7-я заправка (для организаций) | бесплатно |
-
----
 
 ## Бренды техники
 
-HP, Canon, Brother, Samsung, Epson, Kyocera, Xerox, Ricoh
+HP, Canon, Brother, Samsung, Epson, Kyocera, Xerox, Ricoh.
 
 ---
 
 ## Правила работы с проектом
 
-### Добавление новой статьи
-1. Создать файл `docs/_posts/YYYY-MM-DD-kratkoe-nazvanie.md`
-2. Заполнить YAML-фронтматтер (`layout`, `title`, `date`, `description`, `keywords`, `breadcrumbs`)
-3. Написать контент: вводный абзац, разделы `##`, советы, CTA
-4. Обновить `docs/llms.txt` (добавить ссылку в раздел «Блог»)
-5. Коммит и push
-
-### Изменение конфигурации
-- **_config.yml** — Jekyll-конфиг (permalink, plugins, url)
-- **robots.txt** — правила индексации
-- **Gemfile** — Ruby-зависимости (jekyll, плагины)
-- **CNAME** — кастомный домен
-
-### Изменение стилей
-- Править только `docs/css/style.css`
-- CSS-переменные в `:root` — менять цвета/радиусы там
-- Адаптив через `@media` (900px, 620px)
-
-### Изменение шаблонных блоков
-- Хедер/футер/навигация: `docs/_layouts/default.html`
-- Структура главной: `docs/index.html`
-- Каталог блога: `docs/blog/index.html`
-
-### Деплой
-- **GitHub Pages**: push в `main` → авто-сборка через `pages.yml`
-
----
-
-## Обязательные требования
-
-1. **Все изменения отражать в AGENTS.md** — каждый коммит, который затрагивает структуру проекта, конфигурацию, технологии, деплой или правила работы, должен сопровождаться обновлением этого файла.
-2. **Тексты без признаков ИИ** — все тексты на сайте (статьи, описания, мета-теги) должны быть написаны живым языком, без шаблонных фраз, без канцелярита и без слов, характерных для ИИ-генерации. Стиль — разговорный, экспертный, от первого лица.
-
----
-
-## Важные замечания
-
-1. **Хлебные крошки** — всегда оборачивать в `<div class="wrap">` внутри `.breadcrumbs` (выравнивание по центру)
-2. **Сортировка статей** — `site.posts` уже отсортирован от новых к старым, `| reverse` НЕ нужен
-3. **Изображения** — пути относительные `/img/...` (корень сайта)
-4. **Аналитика** — `YM_ID = 0` в `main.js` нужно заменить на реальный ID (Метрика встроена в `default.html`)
-5. **Язык** — `lang="ru"` на всех страницах
-6. **Посты** — не используют `excerpt` из Jekyll, описание берётся из фронтматтера `description`
-7. **URL статей** — формат `/blog/slug/`, slug берётся из имени файла (Jekyll автоматически убирает дату)
-8. **Имена файлов** — с датой в формате `YYYY-MM-DD-slug.md` (например: `2026-11-03-chistka-printera.md`)
-9. **Дата** — дублируется в имени файла и в YAML-фронтматтере (`date: YYYY-MM-DD`)
-10. **Keywords** — обязате��ьно добавлять в фронтматтер каждой статьи
-11. **Главная страница** — использует Jekyll layout `default`, фронтматтер задаёт SEO-метаданные
-12. **_config.yml** — Jekyll-конфиг: `permalink: /blog/:slug/`, плагины `jekyll-feed`, `jekyll-sitemap`
-13. **robots.txt** — разрешает индексацию всех страниц, указывает `sitemap.xml`
-14. **CNAME** — содержит `service.stilanabel.by` для кастомного домена
+1. **Все изменения**, затрагивающие структуру, конфиг, деплой, технологии или правила, отражать в этом `AGENTS.md`.
+2. **Тексты** — живой экспертный русский от первого лица, без канцелярита и ИИ-штампов; не дублировать контент магазина `stilanabel.by`.
+3. **Новая статья**: создать `_posts/YYYY-MM-DD-slug.md` с полным фронтматтером → добавить ссылку в `llms.txt` → проверить сборку.
+4. **Новый кейс**: `categories: [keysy]` + блок `case:` — карточка появится на `/cases/` и в статье.
+5. **Пути к статике**: `/assets/img/...`, `/assets/css/style.css`, `/assets/js/main.js` (в Liquid можно `{{ '/assets/...' | relative_url }}`).
+6. **`site.posts` уже отсортирован** от новых к старым — `reverse` не нужен. `site.categories.keysy` — кейсы.
+7. **Селекторы/цели аналитики**: новые кнопки связи снабжать `data-goal="call|viber|telegram"` (в статьях и CTA) или `call_*` (на главной).
+8. **Деплой**: `git add -A && git commit && git push origin main` → GitHub Actions → GitHub Pages. После деплоя новые URL отправить на индексацию в Google Search Console (sitemap `https://service.stilanabel.by/sitemap.xml`).
+9. **Локальная сборка** (если установлен Ruby): `bundle install && bundle exec jekyll build`; проверка — `_site/`.

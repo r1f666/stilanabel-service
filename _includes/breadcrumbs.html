@@ -1,0 +1,16 @@
+    {% if page.breadcrumbs %}
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="wrap">
+        {% for crumb in page.breadcrumbs %}
+          {% if forloop.last %}
+            <span class="breadcrumbs__current" aria-current="page">{{ crumb.text }}</span>
+          {% else %}
+            <a href="{{ crumb.url }}">{{ crumb.text }}</a>
+          {% endif %}
+          {% unless forloop.last %}
+            <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </nav>
+    {% endif %}

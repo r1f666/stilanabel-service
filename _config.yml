@@ -1,0 +1,42 @@
+title: "СтиланаБел Сервис — заправка картриджей и ремонт принтеров в Минске"
+description: "Выездной сервис по заправке картриджей и ремонту принтеров в Минске. Заправка от 22 BYN, диагностика и ремонт от 35 BYN."
+url: "https://service.stilanabel.by"
+baseurl: ""
+
+permalink: /blog/:slug/
+timezone: Europe/Minsk
+lang: ru
+
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: ru
+
+exclude:
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
+  - .github
+  - .gigacode
+  - .gigacode_vsc
+  - .gigaide
+  - .idea
+  - .vscode
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - wrangler.toml
+  - "*.zip"

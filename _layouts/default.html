@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'ru' }}">
+<head>
+{% include head.html %}
+{% include schema.html %}
+</head>
+<body>
+{% include header.html %}
+
+  <main id="main">
+{% include breadcrumbs.html %}
+{{ content }}
+  </main>
+
+{% include footer.html %}
+{% include dock.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

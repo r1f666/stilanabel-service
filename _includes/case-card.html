@@ -1,0 +1,20 @@
+<dl class="case-card__grid">
+  {%- if include.case.model %}
+  <div class="case-card__row"><dt>Модель</dt><dd>{{ include.case.model }}</dd></div>
+  {%- endif %}
+  {%- if include.case.place %}
+  <div class="case-card__row"><dt>Где</dt><dd>{{ include.case.place }}</dd></div>
+  {%- endif %}
+  {%- if include.case.symptom %}
+  <div class="case-card__row"><dt>Симптом</dt><dd>{{ include.case.symptom }}</dd></div>
+  {%- endif %}
+  {%- if include.case.work %}
+  <div class="case-card__row"><dt>Что сделали</dt><dd>{{ include.case.work }}</dd></div>
+  {%- endif %}
+  {%- if include.case.time %}
+  <div class="case-card__row"><dt>Время</dt><dd>{{ include.case.time }}</dd></div>
+  {%- endif %}
+  {%- if include.case.price %}
+  <div class="case-card__row"><dt>Стоимость</dt><dd>{{ include.case.price }}</dd></div>
+  {%- endif %}
+</dl>

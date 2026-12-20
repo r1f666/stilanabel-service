@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{%- assign is_case = false -%}
+{%- if page.categories contains 'keysy' -%}{%- assign is_case = true -%}{%- endif -%}
+<article class="post">
+  <header class="post__header">
+    {%- if is_case %}
+    <p class="case-badge">Кейс из практики</p>
+    {%- endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="post__desc">{{ page.description | escape }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if is_case and page.case %}
+  <aside class="case-card" aria-label="Коротко о кейсе">
+    <h2 class="case-card__title">Коротко о кейсе</h2>
+    {% include case-card.html case=page.case %}
+  </aside>
+  {%- endif %}
+
+  <div class="post__body">
+    {{ content }}
+  </div>
+
+  {% include cta-box.html %}
+
+  <footer class="post__footer">
+    <a href="/blog/">Все статьи</a>
+  </footer>
+
+  <nav class="post-nav" aria-label="Читайте также">
+    <div class="post-nav__inner">
+      <h2 class="post-nav__title">Читайте также</h2>
+      <div class="post-nav__list">
+        {%- assign shown = 0 -%}
+        {%- comment -%} Сначала — самые новые статьи с общей категорией {%- endcomment -%}
+        {%- for post in site.posts -%}
+          {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+          {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+          {%- assign same_cat = false -%}
+          {%- for cat in page.categories -%}
+            {%- if post.categories contains cat -%}{%- assign same_cat = true -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if same_cat -%}
+            {%- assign shown = shown | plus: 1 -%}
+        <a href="{{ post.url }}" class="post-nav__card">
+          <span class="post-nav__card-title">{{ post.title }}</span>
+          <span class="post-nav__card-meta">{{ post.date | date: '%d.%m.%Y' }}</span>
+        </a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- comment -%} Добор — последними статьями сайта без дублей {%- endcomment -%}
+        {%- for post in site.posts -%}
+          {%- if shown >= 3 -%}{%- break -%}{%- endif -%}
+          {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+          {%- assign same_cat = false -%}
+          {%- for cat in page.categories -%}
+            {%- if post.categories contains cat -%}{%- assign same_cat = true -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if same_cat -%}{%- continue -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+        <a href="{{ post.url }}" class="post-nav__card">
+          <span class="post-nav__card-title">{{ post.title }}</span>
+          <span class="post-nav__card-meta">{{ post.date | date: '%d.%m.%Y' }}</span>
+        </a>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="post-nav__inner">
+      <h2 class="post-nav__title">Полезные разделы</h2>
+      <div class="post-nav__links">
+        <a href="/#prices">Цены на заправку и ремонт</a>
+        <a href="/cases/">Кейсы выездных работ</a>
+        <a href="/blog/">Все статьи блога</a>
+        <a href="/#services">Услуги сервисного центра</a>
+        <a href="/#contacts">Контакты и вызов мастера</a>
+      </div>
+    </div>
+  </nav>
+</article>
