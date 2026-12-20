@@ -34,7 +34,7 @@
 │   ├── schema.html               # JSON-LD: LocalBusiness / Article / CollectionPage / FAQPage / BreadcrumbList
 │   ├── cta-box.html              # CTA-блок «Не хотите разбираться сами?»
 │   └── case-card.html            # поля кейса (модель, место, симптом, работы, время, цена)
-├── _posts/                       # 9 статей блога (Jekyll posts)
+├── _posts/                       # 11 статей блога (Jekyll posts)
 ├── blog/index.html               # База знаний: все статьи + JS-фильтр по категориям
 ├── cases/index.html              # Кейсы: вывод site.categories.keysy
 └── assets/
@@ -147,7 +147,7 @@ faq:                        # опционально; обязательно с�
 ---
 ```
 
-### Текущие статьи (9)
+### Текущие статьи (11)
 1. `2026-11-03-chistka-printera.md` — «Почему принтер печатает с полосами…» — `diagnostika`
 2. `2026-11-12-printer-privychki.md` — «Принтер в офисе: 5 привычек…» — `ofis`
 3. `2026-11-13-uborka-v-ofise.md` — «Уборка в офисе и техника…» — `ofis`
@@ -157,6 +157,8 @@ faq:                        # опционально; обязательно с�
 7. `2026-12-02-printer-pechataet-bledno-polosy.md` — «Принтер печатает бледно или полосами: 7 причин…» — `diagnostika`
 8. `2026-12-06-kartridzh-ili-novyj-printer-v-minske.md` — «Заправлять картридж или покупать новый…» — `kartridzhi`
 9. `2026-12-10-keys-hp-p1102-ofis-nemiga.md` — «Кейс: HP LaserJet P1102 в офисе на Немиге…» — `keysy` (+ `case`)
+10. `2026-12-15-keys-brother-dcp-1510r-zamyatie.md` — «Кейс: Brother DCP-1510R на Сурганова…» — `keysy` (+ `case`)
+11. `2026-12-18-keys-epson-l3150-prostoj.md` — «Кейс: Epson L3150 после простоя…» — `keysy` (+ `case`)
 
 ### Правила для статей
 - Обязательный фронтматтер: `layout`, `title`, `date`, `description`, `keywords`, `breadcrumbs`, `categories`.
